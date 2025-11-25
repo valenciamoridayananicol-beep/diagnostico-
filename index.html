@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganadería Sostenible</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://via.placeholder.com/1500x1000/F0F8FF/000000?text=Fondo+de+montañas+y+campo'); /* Placeholder, replace with your actual background image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0); /* Transparente para ver el fondo */
+            border-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+        }
+
+        .header-box, .response-box, .environment-box {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            border-radius: 50px; /* Ajustado para esquinas más redondeadas */
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .header-box {
+            height: 60px; /* Altura para el cuadro de pregunta */
+            border-radius: 30px;
+            padding-left: 30px;
+            padding-right: 15px;
+        }
+
+        .header-box input[type="text"] {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1em;
+            outline: none;
+            padding-right: 10px;
+        }
+
+        .header-box input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-icon {
+            width: 30px;
+            height: 30px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>');
+            background-size: cover;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .response-box {
+            min-height: 120px; /* Altura para el cuadro de respuesta */
+            align-items: flex-start;
+            border-radius: 15px; /* Más rectangular */
+            padding: 15px 25px;
+            display: block; /* Para que el texto fluya normalmente */
+        }
+
+        .response-box p {
+            margin: 0;
+            color: white;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .environment-label {
+            background: #4CAF50;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            align-self: flex-start;
+            margin-top: 20px;
+            margin-bottom: -10px; /* Ajusta la posición vertical */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .environment-cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px; /* Espacio entre el label y las tarjetas */
+        }
+
+        .card {
+            background: rgba(69, 137, 72, 0.9); /* Verde oscuro semi-transparente */
+            border-radius: 15px;
+            padding: 15px;
+            color: white;
+            font-size: 0.9em;
+            text-align: left;
+            flex: 1;
+            min-width: 200px;
+            max-width: 30%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            line-height: 1.4;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .card li::before {
+            content: "• ";
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .header-box, .response-box {
+                font-size: 1em;
+            }
+            .environment-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-box">
+            <span>PREGUNTA</span>
+            <input type="text" id="questionInput" placeholder="Escribe tu pregunta o comentario aquí...">
+            <div class="search-icon" onclick="getAnswer()"></div>
+        </div>
+
+        <div class="response-box">
+            <span>Respuesta</span>
+            <p id="answerOutput">Aquí aparecerá la respuesta a tu pregunta. ¡Anímate a consultar sobre ganadería!</p>
+        </div>
+
+        <div class="environment-label">
+            CUIDA EL AMBIENTE
+        </div>
+
+        <div class="environment-cards">
+            <div class="card">
+                <ul>
+                    <li>Usa solo los medicamentos necesarios</li>
+                </ul>
+            </div>
+            <div class="card">
+                <ul>
+                    <li>No tires los residuos al campo</li>
+                </ul>
+            </div>
+            <div class="card">
+                <ul>
+                    <li>Cuida las zonas naturales</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getAnswer() {
+            const question = document.getElementById('questionInput').value.toLowerCase();
+            const answerOutput = document.getElementById('answerOutput');
+            let answer = "Lo siento, no tengo una respuesta específica para esa pregunta en este momento. Por favor, intenta con otra consulta relacionada con ganadería.";
+
+            // Aquí es donde añadirías tu lógica de respuestas, similar a una base de conocimientos.
+            // Para un sistema profesional, esto idealmente se conectaría a un backend o API.
+            if (question.includes("alimentacion") || question.includes("comida ganado")) {
+                answer = "Una alimentación balanceada es crucial para el ganado, incluyendo forrajes de buena calidad, concentrados y suplementos minerales para optimizar la producción y salud animal.";
+            } else if (question.includes("enfermedades") || question.includes("salud vacas")) {
+                answer = "La prevención de enfermedades incluye vacunación, desparasitación regular y buenas prácticas de higiene. Consulta siempre a un veterinario para diagnósticos y tratamientos.";
+            } else if (question.includes("manejo pastoreo") || question.includes("rotacion pastos")) {
+                answer = "El manejo de pastoreo rotacional optimiza el uso de la tierra, permite la recuperación de los pastos y reduce la compactación del suelo, mejorando la sostenibilidad del sistema.";
+            } else if (question.includes("produccion leche") || question.includes("como aumentar leche")) {
+                answer = "Para aumentar la producción de leche, se debe asegurar una dieta nutritiva, un ambiente confortable para las vacas y un buen manejo sanitario del rebaño.";
+            } else if (question.includes("razas ganado") || question.includes("tipos vacas")) {
+                answer = "Existen diversas razas de ganado, cada una con características específicas para carne (ej. Angus, Charolais), leche (ej. Holstein, Jersey) o doble propósito.";
+            } else if (question.includes("agua ganado") || question.includes("importancia agua")) {
+                answer = "El acceso a agua fresca y limpia es fundamental para la salud y productividad del ganado, ya que influye en la digestión, termorregulación y producción.";
+            }
+            // Puedes añadir más condiciones (else if) para diferentes preguntas y respuestas.
+
+            answerOutput.textContent = answer;
+        }
+    </script>
+</body>
+</html>
